@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#00695c">
+<title>فحص البشرة - صيدلية 41 (منتجات الـ Expire)</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Tahoma,'Segoe UI',Arial,sans-serif;background:#eef3f2;color:#263238;padding:10px 10px 50px;font-size:15px}
+.box{max-width:680px;margin:auto;background:#fff;border-radius:16px;box-shadow:0 8px 24px rgba(0,77,64,.12);padding:14px}
+h1{font-size:18px;margin:0 0 4px;color:#004d40}
+.sub{font-size:12px;color:#607d8b;margin-bottom:10px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tab{flex:1;padding:10px 4px;border:1px solid #80cbc4;background:#e0f2f1;color:#004d40;border-radius:10px;font-weight:bold;font-family:inherit;font-size:13px}
+.tab.on{background:#00695c;color:#fff}
+label{display:block;font-weight:bold;font-size:13px;margin:10px 0 4px;color:#37474f}
+input[type=text],select,input[type=number]{width:100%;padding:10px;border:1px solid #b0bec5;border-radius:9px;font-family:inherit;font-size:15px;background:#fff}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chk{display:flex;flex-wrap:wrap;gap:6px}
+.chk label{margin:0;font-weight:normal;background:#f1f8f7;border:1px solid #b2dfdb;border-radius:20px;padding:7px 12px;font-size:13px;display:inline-flex;gap:6px;align-items:center}
+.chk label.on{background:#00695c;color:#fff;border-color:#004d40}
+.chk input{display:none}
+.warnbox{background:#fff3e0;border:1px solid #ffb74d;border-radius:10px;padding:8px 10px;margin-top:8px}
+.btn{display:block;width:100%;padding:13px;border:0;border-radius:11px;background:#00695c;color:#fff;font-size:16px;font-weight:bold;font-family:inherit;margin-top:12px}
+.btn.sec{background:#e0f2f1;color:#004d40;border:1px solid #80cbc4;margin-top:6px;font-size:14px;padding:10px}
+.btn.red{background:#c62828}
+.btn.small{display:inline-block;width:auto;padding:7px 12px;font-size:13px;margin:0}
+.cam{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.camb{position:relative;overflow:hidden;text-align:center;padding:12px 4px;border-radius:10px;background:#00897b;color:#fff;font-weight:bold;font-size:14px}
+.camb.g{background:#546e7a}
+.camb input{position:absolute;inset:0;opacity:0;width:100%;height:100%}
+canvas#cv{width:100%;border-radius:12px;margin-top:10px;display:none;background:#000}
+.bars .r{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px}
+.bars .r span.l{width:92px}
+.bars .bar{flex:1;height:10px;background:#e0e0e0;border-radius:6px;overflow:hidden}
+.bars .bar i{display:block;height:100%;background:#00897b}
+.bars .v{width:36px;text-align:left;direction:ltr}
+.note{font-size:12px;color:#607d8b}
+.card{border:1px solid #cfd8dc;border-radius:12px;padding:10px;margin-top:10px}
+.card h3{margin:0 0 6px;font-size:15px;color:#004d40}
+.tier1{border-color:#6a1b9a}.tier2{border-color:#00897b}.tier3{border-color:#f9a825}
+.item{display:flex;gap:8px;justify-content:space-between;align-items:flex-start;padding:8px 0;border-top:1px dashed #cfd8dc}
+.item:first-of-type{border-top:0}
+.item .nm{font-size:14px;font-weight:bold}
+.item .meta{font-size:12px;color:#546e7a;margin-top:2px}
+.pill{display:inline-block;font-size:11px;padding:2px 7px;border-radius:10px;background:#e0f2f1;color:#004d40;margin-left:4px}
+.pill.o{background:#ffe0b2;color:#e65100}.pill.r{background:#ffcdd2;color:#b71c1c}
+.pr{font-weight:bold;white-space:nowrap}
+.q{width:54px !important;padding:6px !important;text-align:center}
+.tot{display:flex;justify-content:space-between;font-weight:bold;padding-top:8px;border-top:2px solid #cfd8dc;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:6px 4px;border-bottom:1px solid #eceff1;text-align:right;vertical-align:middle}
+th{background:#f1f8f7;position:sticky;top:0}
+.sc{text-align:center;padding:10px;border-radius:10px;background:#f1f8f7;margin:4px 0}
+.sc b{display:block;font-size:20px;color:#004d40}
+.sc small{color:#607d8b}
+.hide{display:none}
+@media print{body{background:#fff}.tabs,.btn,.noprint,#view-stock,#view-sales{display:none!important}.box{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>🩺 فحص البشرة - صيدلية 41</h1>
+<div class="sub">كورس عناية من أصناف الـ Expire الموجودة في الفرع بالكميات. شغال بدون نت، والبيانات بتفضل على الموبايل بس.</div>
+<div class="tabs">
+<button class="tab on" data-v="assess">التقييم</button>
+<button class="tab" data-v="stock">المخزون (<span id="nStock">0</span>)</button>
+<button class="tab" data-v="sales">المبيعات</button>
+</div>
+
+<div id="view-assess">
+<label>اسم العميل (اختياري)</label>
+<input type="text" id="cust" placeholder="مثال: سارة">
+<div class="g2">
+<div><label>الفئة</label><select id="age"><option value="adult">بالغ</option><option value="teen">مراهق</option><option value="child">طفل أقل من 12</option></select></div>
+<div><label>نوع البشرة</label><select id="stype"><option value="auto">مش عارف (من الصورة)</option><option value="o">دهنية</option><option value="d">جافة</option><option value="n">عادية</option><option value="c">مختلطة</option><option value="s">حساسة</option></select></div>
+</div>
+<label>المشاكل اللي بتضايقها</label>
+<div class="chk" id="concerns">
+<label><input type="checkbox" value="acne">حب شباب</label>
+<label><input type="checkbox" value="spots">بقع وتصبغات</label>
+<label><input type="checkbox" value="aging">تجاعيد وشيخوخة</label>
+<label><input type="checkbox" value="dry">جفاف</label>
+<label><input type="checkbox" value="redness">احمرار</label>
+<label><input type="checkbox" value="pores">مسام ولمعان</label>
+</div>
+<label>حالات خاصة (مهمة للأمان)</label>
+<div class="chk" id="flags">
+<label><input type="checkbox" value="preg">حامل أو مرضعة</label>
+<label><input type="checkbox" value="eczema">أكزيما أو حساسية جلد</label>
+<label><input type="checkbox" value="roacc">بتاخد/استخدمت روكتان أو علاج جلدي</label>
+</div>
+
+<label>صورة الوجه (اختيارية، إضاءة طبيعية ووجه من غير فلتر)</label>
+<div class="cam">
+<div class="camb">🤳 كاميرا<input type="file" accept="image/*" capture="user" id="fCam"></div>
+<div class="camb g">🖼️ من المعرض<input type="file" accept="image/*" id="fGal"></div>
+</div>
+<canvas id="cv"></canvas>
+<div id="photoRes" class="hide">
+<div id="lightMsg" class="note" style="margin-top:6px"></div>
+<div class="bars" id="bars"></div>
+<div class="note">القراءة تقريبية من لون وسطوع الصورة (مش تشخيص طبي) وبتتأثر بلون الجلد والإضاءة. اعتمد أكتر على إجابات العميل وراجعها بنفسك.</div>
+</div>
+
+<button class="btn" id="go">اعمل الكورس من أصناف الـ Expire</button>
+<div id="out"></div>
+</div>
+
+<div id="view-stock" class="hide">
+<input type="text" id="q" placeholder="🔍 دور على صنف أو كود">
+<div class="chk" style="margin:8px 0" id="roleF"></div>
+<div class="note" id="stockSum"></div>
+<div style="overflow-x:auto"><table id="stbl"></table></div>
+</div>
+
+<div id="view-sales" class="hide">
+<div class="g2" id="salesSum"></div>
+<label>نسبة الحافز %</label>
+<input type="number" id="incent" value="10" min="0" max="100">
+<div id="riskBox"></div>
+<button class="btn sec" id="undo">↩️ تراجع عن آخر عملية صرف</button>
+<button class="btn sec" id="csv">⬇️ تحميل سجل المبيعات (CSV)</button>
+<button class="btn sec red" style="color:#fff" id="reset">إعادة ضبط المخزون والمبيعات من الملف</button>
+<div style="overflow-x:auto;margin-top:8px"><table id="stblSales"></table></div>
+</div>
+</div>
+
+<script>
+const BASE=[{"c": "00028757", "n": "د راشل مرطب شفاة فيتامين سي 3 جرام", "p": 9.5, "q": 26, "e": "2027-02-01", "r": "lip", "t": "odncs", "k": [], "f": []}, {"c": "00019805", "n": "كارميكس مرطب شفاه فراولة 10 جرام", "p": 9, "q": 3, "e": "2027-02-01", "r": "lip", "t": "odncs", "k": [], "f": []}, {"c": "00021737", "n": "كارميكس مرطب شفاه ( طقم فراولة 3 قطع ) 10 جرام", "p": 24, "q": 7, "e": "2027-02-01", "r": "lip", "t": "odncs", "k": [], "f": []}, {"c": "00021553", "n": "كارميكس مرطب شفاه كلاسيك 10 جرام", "p": 10, "q": 8, "e": "2027-02-01", "r": "lip", "t": "odncs", "k": [], "f": []}, {"c": "00028487", "n": "فازلين مرطب شفاه بالصبارعلبة 20 جرام", "p": 8.26, "q": 6, "e": "2027-02-01", "r": "lip", "t": "odncs", "k": [], "f": []}, {"c": "00024746", "n": "فازلين مرطب شفاه بالكاكاو علبة 20 جرام", "p": 8.26, "q": 2, "e": "2027-02-01", "r": "lip", "t": "odncs", "k": [], "f": []}, {"c": "00017946", "n": "فازلين مرطب شفاه الاصلي 7 جرام", "p": 10.39, "q": 5, "e": "2027-03-01", "r": "lip", "t": "odncs", "k": [], "f": []}, {"c": "00031317", "n": "لابيلو مرطب شفاه فوري 4.8 جم", "p": 9.4, "q": 11, "e": "2027-02-01", "r": "lip", "t": "odncs", "k": [], "f": []}, {"c": "00040330", "n": "توكوبو مرطب شفاه وردي 3.5 جرام", "p": 35, "q": 7, "e": "2027-03-01", "r": "lip", "t": "odncs", "k": [], "f": []}, {"c": "00029835", "n": "فليكسيتول مرطب شفايف فايق الترطيب10جرام002159", "p": 18.25, "q": 8, "e": "2027-04-01", "r": "lip", "t": "odncs", "k": [], "f": []}, {"c": "00031017", "n": "بانوكسيل رقعات للشفاه ليلية 40 قطعة", "p": 59.5, "q": 17, "e": "2027-04-01", "r": "lip", "t": "odncs", "k": [], "f": []}, {"c": "00038500", "n": "PH.C 9144 CICA SENSITIVE 200ML", "p": 94, "q": 6, "e": "2027-02-01", "r": "moist", "t": "ds", "k": ["redness", "dry"], "f": []}, {"c": "00035054", "n": "LRP MELA B3 0113 ANTI DARK SPOTS 40ML", "p": 171.78, "q": 5, "e": "2027-02-01", "r": "spot", "t": "odncs", "k": ["spots"], "f": ["white"]}, {"c": "00027645", "n": "URIAGE BARIESUN SPRAY 6500 DRY MIST 50+ 200ML", "p": 114, "q": 3, "e": "2027-02-01", "r": "sun", "t": "odncs", "k": [], "f": []}, {"c": "00027645", "n": "URIAGE BARIESUN SPRAY 6500 DRY MIST 50+ 200ML", "p": 114, "q": 3, "e": "2027-02-01", "r": "sun", "t": "odncs", "k": [], "f": []}, {"c": "00032966", "n": "URIAGE BARIESUN 8405 SPRAY SPF50+ 200ML", "p": 170, "q": 2, "e": "2027-04-30", "r": "sun", "t": "odncs", "k": [], "f": []}, {"c": "00019933", "n": "ايفلين صم كير كريم تفتيح وحماية من الشمس 50 مل", "p": 42.5, "q": 11, "e": "2027-02-01", "r": "sun", "t": "odncs", "k": ["spots"], "f": ["white"]}, {"c": "00016344", "n": "لوريال جل لترطيب فائق للبشرة العدي والمختلط 70 مل", "p": 48.63, "q": 3, "e": "2027-02-01", "r": "moist", "t": "oc", "k": ["dry"], "f": []}, {"c": "00016343", "n": "لوريال جل لترطيب فائق للبشرة الجافة 70 مل 360", "p": 46.25, "q": 4, "e": "2027-02-01", "r": "moist", "t": "d", "k": ["dry"], "f": []}, {"c": "000313", "n": "فير اند لفلي كريم ترطيب بلس (ازرق) 100 جم", "p": 18, "q": 8, "e": "2027-02-01", "r": "moist", "t": "dn", "k": ["dry"], "f": []}, {"c": "00030363", "n": "بيورديرم قناع الفحم البركاني للتنظيف", "p": 15.5, "q": 2, "e": "2027-02-01", "r": "mask", "t": "oc", "k": ["pores", "acne"], "f": []}, {"c": "00045058", "n": "OILATUM FACE CREAM 75G", "p": 113, "q": 1, "e": "2027-02-01", "r": "moist", "t": "ds", "k": ["dry", "redness"], "f": []}, {"c": "00042971", "n": "اي سي ام ميدسون جل واقي شمس 40مل", "p": 113, "q": 5, "e": "2027-02-01", "r": "sun", "t": "ocn", "k": [], "f": []}, {"c": "00041588", "n": "اكور كريم الترطيب الليلي البشرة 50 مل", "p": 71.88, "q": 3, "e": "2027-02-01", "r": "moist", "t": "dn", "k": ["dry", "aging"], "f": ["pm"]}, {"c": "00011675", "n": "كلين اند كلير كريم عميق المفعول 150 مل", "p": 19, "q": 6, "e": "2027-02-01", "r": "cleanser", "t": "oc", "k": ["acne", "pores"], "f": []}, {"c": "00042931", "n": "داري جلو كريم تفتيح البشرة المتطور 60جرام", "p": 19, "q": 3, "e": "2027-02-01", "r": "spot", "t": "odnc", "k": ["spots"], "f": ["white"]}, {"c": "00018113", "n": "ستيفز مقشر للوجه جوز الهند والقهوه 170 جرام 544/016", "p": 20.5, "q": 5, "e": "2027-02-01", "r": "exfol", "t": "onc", "k": ["pores"], "f": ["active"]}, {"c": "00021542", "n": "ستيفز مقشر للوجه المندرين والليمون 170 جرام", "p": 11, "q": 4, "e": "2027-02-01", "r": "exfol", "t": "onc", "k": ["pores"], "f": ["active"]}, {"c": "00018112", "n": "ستيفز مقشر للوجه بالشوفان 170 جرام", "p": 11, "q": 1, "e": "2027-02-01", "r": "exfol", "t": "onc", "k": ["pores"], "f": ["active"]}, {"c": "00010796", "n": "نيتروجينا مقشر يومي بالمندرين والليمون 150 مل 805", "p": 28.75, "q": 10, "e": "2027-02-01", "r": "exfol", "t": "onc", "k": ["pores"], "f": ["active"]}, {"c": "0008777", "n": "نيتروجينا مقشر يومي بالجريب فروت الوردي 150مل 173", "p": 28.75, "q": 6, "e": "2027-02-28", "r": "exfol", "t": "onc", "k": ["pores"], "f": ["active"]}, {"c": "00014635", "n": "نيتروجينا نقاء وخماية مقشر منعم 150 مل", "p": 29.25, "q": 5, "e": "2027-03-01", "r": "exfol", "t": "onc", "k": ["pores"], "f": ["active"]}, {"c": "00020771", "n": "رويال بيوتي صنفرة للوجة بالتوت 500 مل", "p": 13.75, "q": 9, "e": "2027-02-01", "r": "exfol", "t": "onc", "k": ["pores"], "f": ["active"]}, {"c": "00028264", "n": "رويال بيوتي مقشر للوجة والجسم بالقهوة 500 مل", "p": 13.75, "q": 2, "e": "2027-03-01", "r": "exfol", "t": "onc", "k": ["pores"], "f": ["active"]}, {"c": "00038393", "n": "PH.C 8665 H-STIMUPEEL CLEANSING PEEL 125ML", "p": 146, "q": 5, "e": "2027-03-01", "r": "exfol", "t": "dnc", "k": ["pores", "aging"], "f": ["active"]}, {"c": "00038393", "n": "PH.C 8665 H-STIMUPEEL CLEANSING PEEL 125ML", "p": 146, "q": 3, "e": "2027-03-01", "r": "exfol", "t": "dnc", "k": ["pores", "aging"], "f": ["active"]}, {"c": "00016653", "n": "ISIS GLYCO-A 10% CREAM 30 ML 046 850", "p": 156.5, "q": 3, "e": "2027-02-01", "r": "treat", "t": "onc", "k": ["aging", "spots", "acne"], "f": ["active", "preg", "pm"]}, {"c": "00021251", "n": "بيور بيوتي قناع هيدروجيل بالذهب عيار 24 قيراط", "p": 15.4, "q": 8, "e": "2027-02-01", "r": "mask", "t": "dn", "k": ["dry"], "f": []}, {"c": "00017941", "n": "بيور بيوتي لوشن تفتيح الوجه 50 جرام", "p": 65, "q": 10, "e": "2027-02-01", "r": "spot", "t": "odnc", "k": ["spots"], "f": ["white"]}, {"c": "00033073", "n": "اكسيس واي علاج البقع البشرة 15 مل", "p": 43.75, "q": 4, "e": "2027-02-01", "r": "spot", "t": "odncs", "k": ["spots"], "f": ["white"]}, {"c": "00037104", "n": "ديرميديك نورماكني سيروم منيمايزر للبشره30مل1186", "p": 180, "q": 1, "e": "2027-02-01", "r": "serum", "t": "oc", "k": ["acne", "pores"], "f": ["active"]}, {"c": "00020121", "n": "ايفلين وايت سيروم تفتيح البشرة 18 مل", "p": 46.5, "q": 1, "e": "2027-02-01", "r": "serum", "t": "odnc", "k": ["spots"], "f": ["white"]}, {"c": "00020121", "n": "ايفلين وايت سيروم تفتيح البشرة 18 مل", "p": 46.5, "q": 1, "e": "2027-04-01", "r": "serum", "t": "odnc", "k": ["spots"], "f": ["white"]}, {"c": "00012087", "n": "هيمالايا غسول للوجه بالزعفران 150 مل", "p": 18.9, "q": 5, "e": "2027-02-01", "r": "cleanser", "t": "nc", "k": [], "f": []}, {"c": "00012092", "n": "هيمالايا غسول للوجه الصبار مرطب 150 مل", "p": 18.9, "q": 14, "e": "2027-03-01", "r": "cleanser", "t": "dns", "k": ["dry"], "f": []}, {"c": "00040375", "n": "بلاك قناع الوجه بالفواكه", "p": 1.5, "q": 10, "e": "2027-02-01", "r": "mask", "t": "odncs", "k": [], "f": []}, {"c": "00040381", "n": "بلاك قناع الوجه بالخيار", "p": 1.5, "q": 7, "e": "2027-02-01", "r": "mask", "t": "odncs", "k": [], "f": []}, {"c": "00040383", "n": "بلاك قناع الوجه بالفيتامين ضد الشيخوخه (10حبه)", "p": 1.5, "q": 20, "e": "2027-02-01", "r": "mask", "t": "odncs", "k": [], "f": []}, {"c": "00040390", "n": "بلاك قناع الوجه بالفيتامين ترطيب (10حبه)", "p": 1.5, "q": 20, "e": "2027-02-01", "r": "mask", "t": "odncs", "k": [], "f": []}, {"c": "00014537", "n": "نيفيا غسول ميسيلار لجميع انواع البشرة 150مل", "p": 23, "q": 1, "e": "2027-02-01", "r": "cleanser", "t": "odncs", "k": [], "f": []}, {"c": "00014536", "n": "نيفيا مزيل مكياج ميسيلار ماء الورد للبشرة الحساسة 714", "p": 19.9, "q": 9, "e": "2027-03-01", "r": "cleanser", "t": "dnscs", "k": [], "f": []}, {"c": "00012777", "n": "نيفيا ماء ميسيلار مزيل المكياج 400مل39263", "p": 24, "q": 2, "e": "2027-03-01", "r": "cleanser", "t": "odncs", "k": [], "f": []}, {"c": "00036269", "n": "فاتيكا ديرموفيفا غسول وجه بالشاي 150 مل", "p": 14.68, "q": 5, "e": "2027-02-01", "r": "cleanser", "t": "nc", "k": [], "f": []}, {"c": "00018418", "n": "فيراند وايت كريم للبقع السوداء ابيض 50 مل", "p": 34, "q": 7, "e": "2027-02-01", "r": "spot", "t": "odnc", "k": ["spots"], "f": ["white"]}, {"c": "00034236", "n": "كوزمو غسول الوجه بالصبار 150 مل", "p": 6, "q": 2, "e": "2027-02-01", "r": "cleanser", "t": "nco", "k": [], "f": []}, {"c": "00021753", "n": "يوسيرين كريم مضاد للتجاعيد البشرة 48 جرام", "p": 69.74, "q": 1, "e": "2027-02-01", "r": "moist", "t": "dn", "k": ["aging", "dry"], "f": ["pm"]}, {"c": "00033343", "n": "URIAGE 9761 DEPIDERM ANTI-DARK SPOT 30ML", "p": 144.3, "q": 4, "e": "2027-02-01", "r": "spot", "t": "odncs", "k": ["spots"], "f": ["white"]}, {"c": "00033345", "n": "URIAGE 9778 ANTI-DARK DEPIDERM SPF50+ 30ML", "p": 160, "q": 3, "e": "2027-02-01", "r": "sun", "t": "odncs", "k": ["spots"], "f": ["white"]}, {"c": "00033345", "n": "URIAGE 9778 ANTI-DARK DEPIDERM SPF50+ 30ML", "p": 160, "q": 6, "e": "2027-04-01", "r": "sun", "t": "odncs", "k": ["spots"], "f": ["white"]}, {"c": "00025957", "n": "نيتروجيبنا كريم ضد التقدم في السن نهاري 50 مل", "p": 58.75, "q": 6, "e": "2027-02-01", "r": "moist", "t": "ndc", "k": ["aging"], "f": []}, {"c": "00040853", "n": "سيرافي لوشن مرطب للوجه مل 52", "p": 93.75, "q": 6, "e": "2027-03-01", "r": "moist", "t": "dns", "k": ["dry"], "f": []}, {"c": "00037106", "n": "ديرميديك نورماكني اكني سبوت كريم 15مل", "p": 130, "q": 3, "e": "2027-02-01", "r": "acne", "t": "oc", "k": ["acne"], "f": ["active"]}, {"c": "00037111", "n": "ديرميديك مليومين سيروم لتفتيح البشره30مل", "p": 240, "q": 4, "e": "2027-02-01", "r": "serum", "t": "odnc", "k": ["spots"], "f": ["white"]}, {"c": "00037108", "n": "ديرميديك مليومين كريم تفتيح مع واقي شمس 50مل", "p": 230, "q": 1, "e": "2027-02-01", "r": "sun", "t": "odnc", "k": ["spots"], "f": ["white"]}, {"c": "00016997", "n": "ISIS 1192 0379NEOTONE SENSITIVE BALM 30 ML", "p": 201.05, "q": 2, "e": "2027-03-01", "r": "spot", "t": "odncs", "k": ["spots"], "f": ["white"]}, {"c": "00030456", "n": "سوم باي مي كريم ريتينول عناية مركزة للبشرة قطعتين", "p": 50.63, "q": 14, "e": "2027-03-01", "r": "treat", "t": "onc", "k": ["aging", "acne", "spots"], "f": ["active", "preg", "pm"]}, {"c": "00041228", "n": "اكسيس واي كريم بانثينول لحماية وتنعيم البشرة 50 مل", "p": 69.38, "q": 3, "e": "2027-03-01", "r": "moist", "t": "ds", "k": ["dry", "redness"], "f": []}, {"c": "00035986", "n": "دالفور كريم الفلبيني لتفتيح البشرة 50 جرام", "p": 39.3, "q": 5, "e": "2027-03-01", "r": "spot", "t": "odnc", "k": ["spots"], "f": ["white"]}, {"c": "00031951", "n": "بيوتي اوف جوسون قناع بالفاصولياء الحمراء للوجه140 مل6986XX", "p": 62.5, "q": 5, "e": "2027-03-01", "r": "mask", "t": "oc", "k": ["pores"], "f": []}, {"c": "00033066", "n": "انوا كريم مهدي هارتليف للبشرة 70%", "p": 91.25, "q": 6, "e": "2027-03-01", "r": "moist", "t": "osc", "k": ["redness", "acne"], "f": []}, {"c": "00033070", "n": "اكسيس واي امبولات الخرشوف للبشرة 30 مل 027917 XXX", "p": 52.5, "q": 5, "e": "2027-03-01", "r": "serum", "t": "oc", "k": ["pores", "acne"], "f": []}, {"c": "00016395", "n": "EUCERIN AQUAPORIN 7625ACIVE RICH CREAM", "p": 104, "q": 6, "e": "2027-03-01", "r": "moist", "t": "dn", "k": ["dry"], "f": []}, {"c": "00041709", "n": "EUCERIN 8700 DERMO PURIFYER TRIPLE 200ML", "p": 129.6, "q": 3, "e": "2027-03-01", "r": "cleanser", "t": "oc", "k": ["acne", "pores"], "f": []}, {"c": "00035220", "n": "ايسنتري كريم البصل للبشرة 50 مل", "p": 94.4, "q": 4, "e": "2027-03-01", "r": "spot", "t": "odnc", "k": ["spots"], "f": []}, {"c": "00021639", "n": "EUCERIN EVEN PIGMENT 4980 PERFECTOR SERUM 30ML", "p": 201.17, "q": 2, "e": "2027-04-01", "r": "serum", "t": "odncs", "k": ["spots"], "f": ["white"]}, {"c": "00041713", "n": "EUCERIN 7832 EPICELLINE SERUM 30ML", "p": 283.33, "q": 3, "e": "2027-04-01", "r": "serum", "t": "dnc", "k": ["aging"], "f": []}, {"c": "00016495", "n": "بيزلين غسول لتفتيح الوجة 4 في 1 150 مل", "p": 70, "q": 6, "e": "2027-04-01", "r": "cleanser", "t": "odnc", "k": ["spots"], "f": ["white"]}, {"c": "00035615", "n": "بيسك بلند قناع للوجه بالحليب وفيتامين سي 100مل", "p": 19.69, "q": 12, "e": "2027-04-01", "r": "mask", "t": "odncs", "k": ["spots"], "f": []}, {"c": "00035616", "n": "بيسك بلند مقشر للوجه بالحليب وفيتامين سي 100مل", "p": 17.81, "q": 11, "e": "2027-04-01", "r": "exfol", "t": "onc", "k": ["spots"], "f": ["active"]}, {"c": "00027613", "n": "اوز ناتشروال سيروم فيتامين الاخضر 30 مل", "p": 55, "q": 4, "e": "2027-04-01", "r": "serum", "t": "odncs", "k": ["spots", "aging"], "f": []}, {"c": "00017001", "n": "ISIS UVEBLOCK SPF50+ MINERAL CREME 40 ML (770270)", "p": 112.63, "q": 3, "e": "2027-04-01", "r": "sun", "t": "odncs", "k": [], "f": []}, {"c": "00016638", "n": "فير اند لفلي غسول الوجه (بالفحم المنشط) 150 مل 450", "p": 22.5, "q": 4, "e": "2027-04-01", "r": "cleanser", "t": "oc", "k": ["acne", "pores"], "f": []}, {"c": "00035219", "n": "انوا واقي شمس مرطب بالهارتليف 50 مل 733185 %", "p": 78.13, "q": 6, "e": "2027-04-01", "r": "sun", "t": "odncs", "k": [], "f": []}, {"c": "00037456", "n": "انوا هارتليف امبول 30مل", "p": 93.75, "q": 12, "e": "2027-04-01", "r": "serum", "t": "osc", "k": ["redness", "acne"], "f": []}, {"c": "00037451", "n": "ايسنتري امبول بي5 من البصل عناية لكل انواع البشره50مل0712", "p": 64.06, "q": 12, "e": "2027-04-01", "r": "serum", "t": "odncs", "k": ["spots"], "f": []}, {"c": "00042970", "n": "اي سي ام ميدسون بخاخ واقي شمس 200مل", "p": 134.74, "q": 6, "e": "2027-04-01", "r": "sun", "t": "odncs", "k": [], "f": []}, {"c": "00041229", "n": "سكين 1004 سيروم سينتيلا هيالو سيكا الازرق 30 مل", "p": 20, "q": 2, "e": "2027-04-01", "r": "serum", "t": "ocs", "k": ["redness", "acne"], "f": []}, {"c": "00018813", "n": "URIAGE DEPIDERM 9792 EYE CONT. 15ML", "p": 160, "q": 3, "e": "2027-04-01", "r": "eye", "t": "odncs", "k": ["spots"], "f": ["white"]}, {"c": "0005149", "n": "QV FACE DAY CREAM SPF 30 75GM", "p": 70, "q": 3, "e": "2027-04-01", "r": "sun", "t": "dns", "k": ["dry"], "f": []}, {"c": "00013899", "n": "بوندس كريم الليل للتجاعيد 50 جرام", "p": 62.5, "q": 9, "e": "2027-04-01", "r": "moist", "t": "dn", "k": ["aging"], "f": ["pm"]}, {"c": "0008012", "n": "سيباميد واقي شمس+ لوشن 150مل 811", "p": 52.33, "q": 2, "e": "2027-02-01", "r": "sun", "t": "odncs", "k": [], "f": []}, {"c": "0008013", "n": "سيباميد واقي شمس خالي من العطر9958", "p": 41.4, "q": 7, "e": "2027-04-01", "r": "sun", "t": "odncs", "k": [], "f": []}, {"c": "00017689", "n": "ستريدكس احمر قطع قطنية لحب الشباب 55قطعة", "p": 27, "q": 1, "e": "2027-04-01", "r": "acne", "t": "oc", "k": ["acne"], "f": ["active"]}, {"c": "00032808", "n": "كوسركس تونر السنتيلاء خالي من الكحول 150 مل 470085 XXX", "p": 42.25, "q": 6, "e": "2027-03-01", "r": "toner", "t": "ocs", "k": ["redness"], "f": []}, {"c": "00032799", "n": "كوسركس تونر بخاخ منقى 150 مل 470030 XXX", "p": 56.25, "q": 4, "e": "2027-04-01", "r": "toner", "t": "ocs", "k": ["redness"], "f": []}, {"c": "00033069", "n": "اكسيس واي تونر علاجي يومي للبشرة 200 مل", "p": 62.5, "q": 10, "e": "2027-04-01", "r": "toner", "t": "odncs", "k": [], "f": []}, {"c": "0008581", "n": "نورسين ماء ورد 200 مل", "p": 10, "q": 7, "e": "2027-04-01", "r": "toner", "t": "odncs", "k": [], "f": []}, {"c": "00029424", "n": "اكسا ماء الورد بالجليسرين 250 جرام", "p": 10, "q": 8, "e": "2027-02-01", "r": "toner", "t": "odncs", "k": [], "f": []}, {"c": "00031953", "n": "انوا اوف جوسون زيت منظف للبشرة 200 مل", "p": 59.38, "q": 3, "e": "2027-04-01", "r": "cleanser", "t": "dn", "k": ["dry"], "f": []}, {"c": "00040322", "n": "توكوبو سيرم بيوم 50 مل", "p": 77.5, "q": 6, "e": "2027-04-01", "r": "serum", "t": "odncs", "k": [], "f": []}, {"c": "00021580", "n": "جونسون كريم توازن البشرة للوجه والجسم 300 مل", "p": 21, "q": 10, "e": "2027-03-01", "r": "moist", "t": "nc", "k": [], "f": []}, {"c": "00021036", "n": "جونسون كريم للوجة والجسم للبشرة الجافة 200 مل", "p": 15.4, "q": 12, "e": "2027-04-01", "r": "moist", "t": "d", "k": ["dry"], "f": []}, {"c": "00019852", "n": "بيور بيوتي صابونة تفتيح الوجه بقشور الجوز 70 جرام", "p": 20, "q": 3, "e": "2027-02-01", "r": "cleanser", "t": "odnc", "k": ["spots"], "f": ["white"]}, {"c": "00018324", "n": "بيور بيوتي صابونة مضادة للتجاعيد الوجه 70 جرام", "p": 20, "q": 11, "e": "2027-04-01", "r": "cleanser", "t": "odnc", "k": ["aging"], "f": []}, {"c": "00042930", "n": "داري جلو صابون تفتيح البشرة 100جرام", "p": 6.9, "q": 11, "e": "2027-02-01", "r": "cleanser", "t": "odnc", "k": ["spots"], "f": ["white"]}, {"c": "00028384", "n": "كوفيكس مزيل مكياج مائي بخاخ خالي من العطر 60مل", "p": 8, "q": 3, "e": "2027-03-01", "r": "cleanser", "t": "odncs", "k": [], "f": []}, {"c": "00020576", "n": "ايفلين وايت برستيج ماء ميسلار مزيل مكياج 400 مل", "p": 32.5, "q": 2, "e": "2027-03-01", "r": "cleanser", "t": "odncs", "k": [], "f": []}, {"c": "00020576", "n": "ايفلين وايت برستيج ماء ميسلار مزيل مكياج 400 مل", "p": 32.5, "q": 6, "e": "2027-03-01", "r": "cleanser", "t": "odncs", "k": [], "f": []}, {"c": "00032035", "n": "جونسون مناديل ميسلار للتنظيف للبشرة الجافة", "p": 26, "q": 1, "e": "2027-04-01", "r": "cleanser", "t": "dns", "k": ["dry"], "f": []}, {"c": "00036097", "n": "بيوتي اوف جونسون بلسم التنظيف راديانس 100مل", "p": 57.04, "q": 5, "e": "2027-04-01", "r": "cleanser", "t": "odnc", "k": [], "f": []}, {"c": "00041179", "n": "ميدي بيل قناع الكولايجين بالاكتو الاحمر 70 مل 342504 XXX", "p": 73, "q": 8, "e": "2027-02-01", "r": "mask", "t": "odncs", "k": [], "f": []}, {"c": "00023083", "n": "فورماي سكن ماسك للبشرة عشبة النار", "p": 6.9, "q": 10, "e": "2027-02-01", "r": "mask", "t": "odncs", "k": [], "f": []}];
+const AS_OF="2026-12-05";
+const KEY="p41_skin_v1";
+const ROLE={cleanser:"غسول/منظف",toner:"تونر",serum:"سيروم",spot:"علاج بقع",acne:"علاج حب شباب",treat:"علاج نشط",moist:"مرطب",sun:"واقي شمس",mask:"ماسك",exfol:"مقشر",eye:"عين",lip:"شفايف"};
+const CON={acne:"حب شباب",spots:"بقع",aging:"تجاعيد",dry:"جفاف",redness:"احمرار",pores:"مسام"};
+const MON=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const $=s=>document.querySelector(s);
+let mem=null;
+function load(){try{const s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}catch(e){} return mem}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){mem=JSON.parse(JSON.stringify(S))}}
+let S=load()||{stock:BASE.map((x,i)=>({id:i,...x})),sales:[]};
+function fmtD(d){const x=new Date(d+"T00:00:00");return x.getDate()+" "+MON[x.getMonth()]+" "+x.getFullYear()}
+function today(){const n=new Date();return isNaN(n)?new Date(AS_OF):n}
+function daysTo(d){const t=today();const a=new Date(t.getFullYear(),t.getMonth(),t.getDate());return Math.round((new Date(d+"T00:00:00")-a)/864e5)}
+const money=n=>(Math.round(n*100)/100).toFixed(2);
+
+/* tabs */
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));
+ ['assess','stock','sales'].forEach(v=>$('#view-'+v).classList.toggle('hide',v!==b.dataset.v));
+ if(b.dataset.v==='stock')renderStock();if(b.dataset.v==='sales')renderSales();});
+document.querySelectorAll('.chk input').forEach(i=>i.onchange=()=>i.parentNode.classList.toggle('on',i.checked));
+
+/* photo analysis */
+let PHOTO=null;
+function clamp(v,a=0,b=100){return Math.max(a,Math.min(b,v))}
+async function onFile(ev){
+ const f=ev.target.files[0];if(!f)return;
+ const url=URL.createObjectURL(f);const img=new Image();
+ img.onload=async()=>{
+  const cv=$('#cv'),W=420,H=Math.round(img.height*W/img.width);cv.width=W;cv.height=H;cv.style.display='block';
+  const c=cv.getContext('2d',{willReadFrequently:true});c.drawImage(img,0,0,W,H);
+  let box={x:W*.2,y:H*.08,w:W*.6,h:H*.84};
+  try{if('FaceDetector' in window){const fd=new FaceDetector({fastMode:true,maxDetectedFaces:1});const r=await fd.detect(cv);if(r.length){const b=r[0].boundingBox;box={x:b.x,y:b.y+b.height*.05,w:b.width,h:b.height*.95}}}}catch(e){}
+  PHOTO=analyze(c,W,H,box);drawZones(c,PHOTO,box);showPhoto(PHOTO);URL.revokeObjectURL(url);
+ };img.src=url;
+}
+$('#fCam').onchange=onFile;$('#fGal').onchange=onFile;
+const ZONES={forehead:[.25,.02,.5,.2],nose:[.4,.34,.2,.26],cheekL:[.06,.42,.28,.28],cheekR:[.66,.42,.28,.28],chin:[.35,.8,.3,.14]};
+function analyze(c,W,H,box){
+ const id=c.getImageData(0,0,W,H).data;const out={zones:{}};let totSkin=0,totPx=0,sumY=0;
+ for(const k in ZONES){const [fx,fy,fw,fh]=ZONES[k];
+  const x0=Math.round(box.x+fx*box.w),y0=Math.round(box.y+fy*box.h),w=Math.max(4,Math.round(fw*box.w)),h=Math.max(4,Math.round(fh*box.h));
+  const ys=[],rg=[],rs=[];let n=0,grad=0,gn=0,prev=null;
+  for(let y=y0;y<y0+h&&y<H;y++){prev=null;for(let x=x0;x<x0+w&&x<W;x++){n++;
+   const p=(y*W+x)*4,R=id[p],G=id[p+1],B=id[p+2];
+   const Y=.299*R+.587*G+.114*B,Cb=128-.169*R-.331*G+.5*B,Cr=128+.5*R-.419*G-.081*B;
+   const skin=Cb>77&&Cb<127&&Cr>133&&Cr<173&&Y>40;
+   if(skin){ys.push(Y);rs.push(R);rg.push(G);if(prev!==null){grad+=Math.abs(Y-prev);gn++}prev=Y}else prev=null;}}
+  totSkin+=ys.length;totPx+=n;
+  const m=ys.length?ys.reduce((a,b)=>a+b,0)/ys.length:0;sumY+=m*ys.length;
+  let sd=0,shine=0;ys.forEach(v=>{sd+=(v-m)*(v-m);if(v>m+28&&v>165)shine++});
+  sd=ys.length?Math.sqrt(sd/ys.length):0;
+  const sr=rs.reduce((a,b)=>a+b,0),sg=rg.reduce((a,b)=>a+b,0);
+  out.zones[k]={n:ys.length,tot:n,Y:m,sd,shine:ys.length?shine/ys.length:0,red:ys.length?(sr-sg)/(sr+sg+1):0,grad:gn?grad/gn:0};}
+ out.skinRatio=totPx?totSkin/totPx:0;out.meanY=totSkin?sumY/totSkin:0;
+ const z=out.zones;const ok=Object.values(z).filter(a=>a.n>20);
+ if(out.skinRatio<.25||ok.length<3){out.fail=true;return out}
+ const T=[z.forehead,z.nose].filter(a=>a.n>20),Ch=[z.cheekL,z.cheekR].filter(a=>a.n>20);
+ const avg=(arr,k)=>arr.length?arr.reduce((a,b)=>a+b[k],0)/arr.length:0;
+ const all=ok;
+ out.oil=clamp(avg(T,'shine')*450+Math.max(0,avg(T,'Y')-avg(Ch.length?Ch:T,'Y'))*1.3);
+ out.red=clamp(30+(avg(Ch.length?Ch:ok,"red")-avg([z.forehead,z.chin].filter(a=>a.n>20).length?[z.forehead,z.chin].filter(a=>a.n>20):ok,"red"))*1000);
+ out.uneven=clamp((avg(all,'sd')/Math.max(1,out.meanY)-.05)*650);
+ out.tex=clamp((avg(all,'grad')-3)*9);
+ out.dry=clamp(55-out.oil*.8+out.tex*.35);
+ out.tzone=avg(T,'shine')>avg(Ch,'shine')+.03;
+ return out;
+}
+function drawZones(c,r,box){c.lineWidth=2;c.strokeStyle='#ffeb3b';c.strokeRect(box.x,box.y,box.w,box.h);c.strokeStyle='#00e5ff';c.font='12px sans-serif';c.fillStyle='#00e5ff';
+ for(const k in ZONES){const [fx,fy,fw,fh]=ZONES[k];c.strokeRect(box.x+fx*box.w,box.y+fy*box.h,fw*box.w,fh*box.h)}}
+function showPhoto(r){
+ $('#photoRes').classList.remove('hide');
+ if(r.fail){$('#lightMsg').textContent="⚠️ مقدرتش أتعرف على بشرة كفاية في الصورة. جرب صورة أوضح للوجه في إضاءة أحسن. تقدر تكمل بإجابات العميل بس.";$('#bars').innerHTML="";return}
+ let m="";if(r.meanY<80)m="⚠️ الإضاءة ضعيفة، النتيجة أقل دقة. ";else if(r.meanY>205)m="⚠️ الإضاءة قوية جدًا، النتيجة أقل دقة. ";else m="✅ الإضاءة كويسة. ";
+ $('#lightMsg').textContent=m;
+ const rows=[["لمعان/دهون",r.oil],["جفاف تقريبي",r.dry],["احمرار",r.red],["عدم تجانس اللون",r.uneven],["خشونة/مسام",r.tex]];
+ $('#bars').innerHTML=rows.map(a=>`<div class="r"><span class="l">${a[0]}</span><div class="bar"><i style="width:${Math.round(a[1])}%"></i></div><span class="v">${Math.round(a[1])}</span></div>`).join("");
+}
+
+/* profile */
+function profile(){
+ const q=[...document.querySelectorAll('#concerns input:checked')].map(i=>i.value);
+ const fl=[...document.querySelectorAll('#flags input:checked')].map(i=>i.value);
+ const age=$('#age').value;let type=$('#stype').value;const notes=[];const ph=PHOTO&&!PHOTO.fail?PHOTO:null;
+ let sens=type==='s'||fl.includes('eczema');
+ if(type==='auto'){
+  if(ph){ if(ph.oil>=55)type='o';else if(ph.tzone&&ph.oil>=30)type='c';else if(ph.dry>=60)type='d';else type='n';
+   if(ph.red>=65)sens=true;notes.push("نوع البشرة من الصورة: "+({o:"دهنية",c:"مختلطة",d:"جافة",n:"عادية"})[type]+(ph.red>=65?" مع احمرار":""));}
+  else{type='n';notes.push("نوع البشرة اتفترض عادية لأنه مفيش صورة ولا اختيار");}
+ } else if(type==='s'){type='n'}
+ const C=new Set(q);
+ if(ph){ if(ph.red>=65&&!C.has('redness')){C.add('redness');notes.push("الصورة بتوضح احمرار")}
+  if(ph.uneven>=65&&!C.has('spots')){C.add('spots');notes.push("الصورة بتوضح عدم تجانس لون")}
+  if(ph.tex>=65&&!C.has('pores')){C.add('pores');notes.push("الصورة بتوضح خشونة/مسام")}
+  if(ph.dry>=70&&!C.has('dry')){C.add('dry');notes.push("الصورة بتوضح جفاف")} }
+ return {type,sens,C:[...C],preg:fl.includes('preg'),eczema:fl.includes('eczema'),roacc:fl.includes('roacc'),child:age==='child',teen:age==='teen',notes};
+}
+
+/* course engine */
+function groups(){ // aggregate by code with FEFO batch
+ const m={};S.stock.filter(x=>x.q>0&&daysTo(x.e)>=0).forEach(x=>{(m[x.c]=m[x.c]||[]).push(x)});
+ return Object.values(m).map(b=>{b.sort((a,c)=>a.e<c.e?-1:1);const f=b[0];return {...f,total:b.reduce((a,c)=>a+c.q,0),batches:b}});
+}
+function eligible(p,it){
+ if(p.child&&!['cleanser','moist','sun','lip'].includes(it.r))return false;
+ if(p.preg&&(it.f.includes('preg')||it.f.includes('active')||it.f.includes('white')))return false;
+ if(p.roacc&&(it.f.includes('active')))return false;
+ if((p.sens||p.eczema)&&it.f.includes('active'))return false;
+ if(p.eczema&&['exfol','mask'].includes(it.r))return false;
+ if(p.teen&&it.f.includes('active')&&(it.r==='treat'))return false;
+ return true;
+}
+function score(p,it){
+ let s=0;
+ s+=it.t.includes(p.type)?2:-2;
+ if(p.sens)s+=it.t.includes('s')?2:-1;
+ p.C.forEach(c=>{if(it.k.includes(c))s+=3});
+ if(p.sens&&it.f.includes('white'))s-=1.5;
+ const d=daysTo(it.e);s+=d<=45?3:d<=75?2.2:d<=110?1.2:.4;
+ if(it.total>=8)s+=.5;
+ return s;
+}
+function pick(p,pool,roles,used,mode,minConcern){
+ let c=pool.filter(it=>roles.includes(it.r)&&!used.has(it.c)&&eligible(p,it));
+ if(minConcern)c=c.filter(it=>p.C.some(k=>it.k.includes(k)));
+ if(!c.length)return null;
+ const adj=it=>{const s=score(p,it);return mode==='best'?s:mode==='smart'?s-it.p/60:s-it.p/18};
+ c.sort((a,b)=>adj(b)-adj(a));return c[0];
+}
+function build(p){
+ const pool=groups();const tiers=[];const miss=new Set();
+ const defs=[
+  {k:'t1',name:"الكورس المثالي",cls:'tier1',mode:'best',slots:[['cleanser'],['toner'],['serum','spot','acne','treat'],['moist'],['sun'],['mask'],['eye'],['lip']],need:{toner:0,mask:'pm',eye:'c',lip:'d'}},
+  {k:'t2',name:"الكورس الذكي",cls:'tier2',mode:'smart',slots:[['cleanser'],['serum','spot','acne','treat'],['moist'],['sun']],need:{}},
+  {k:'t3',name:"الكورس الاقتصادي",cls:'tier3',mode:'eco',slots:[['cleanser'],['moist'],['sun']],need:{}}
+ ];
+ defs.forEach(d=>{
+  const used=new Set(),items=[];
+  d.slots.forEach(sl=>{
+   const key=sl[0];
+   if(key==='toner'&&!(p.C.includes('redness')||p.C.includes('pores')||p.type==='o'))return;
+   if(key==='mask'&&!(p.C.includes('pores')||p.C.includes('dry')||p.C.includes('acne')))return;
+   if(key==='eye'&&!p.C.includes('spots'))return;
+   if(key==='lip'&&!(p.C.includes('dry')||p.type==='d'))return;
+   const isTreat=sl.includes('serum');
+   const it=pick(p,pool,sl,used,d.mode,isTreat&&d.mode!=='best'?true:false)||(isTreat&&d.mode==='best'?pick(p,pool,sl,used,d.mode,false):null);
+   if(!it){ if(['cleanser','moist','sun'].includes(key)||isTreat&&p.C.length)miss.add(key==='serum'?"علاج للمشكلة":ROLE[key]);return}
+   // avoid mixing active with exfol / two actives
+   if(it.f.includes('active')&&items.some(x=>x.it.f.includes('active')&&x.it.f.includes('pm'))&&it.f.includes('pm'))return;
+   used.add(it.c);items.push({it,qty:1});
+  });
+  tiers.push({...d,items});
+ });
+ return {tiers,miss:[...miss]};
+}
+function routine(items){
+ const am=[],pm=[],wk=[];
+ items.forEach(x=>{const it=x.it,n=it.n.replace(/\s+\d{3,}.*$/,'');
+  if(['mask','exfol'].includes(it.r))wk.push(n);
+  else if(it.r==='lip'){am.push(n+" (عند الحاجة)")}
+  else if(it.r==='sun')am.push(n);
+  else if(it.f.includes('pm')||it.f.includes('active')){pm.push(n)}
+  else{am.push(n);if(it.r!=='serum'||it.f.includes('white')===false)pm.push(n)}
+ });
+ return {am,pm,wk};
+}
+function warnings(p,items){
+ const w=[];const f=items.map(x=>x.it);
+ if(p.preg)w.push("حامل/مرضعة: اتشالت الأصناف اللي فيها ريتينول/أحماض/تفتيح. راجع أي صنف قبل الصرف.");
+ if(p.child)w.push("طفل: كورس بسيط (غسول ومرطب وواقي) فقط، والأفضل استشارة الدكتور.");
+ if(p.roacc)w.push("استخدام علاج جلدي/روكتان: اتشالت الأصناف النشطة، والأفضل مراجعة الدكتور المعالج.");
+ if(f.some(i=>i.f.includes('active')))w.push("فيه صنف نشط (ريتينول/حمض/مقشر): بالليل بس، ومعاه واقي شمس الصبح، وابدأ يوم بعد يوم.");
+ if(f.filter(i=>i.f.includes('active')).length>1)w.push("متستخدمش أكتر من صنف نشط في نفس الليلة.");
+ if(f.some(i=>i.f.includes('white')))w.push("منتجات التفتيح: اعمل اختبار على مساحة صغيرة الأول، ومتتحطش على جلد مجروح.");
+ w.push("لو حصل تهيج أو حرقان يقف الاستخدام ويراجع الصيدلي/الدكتور. ده اقتراح منتجات مش تشخيص.");
+ return w;
+}
+let LAST=null;
+$('#go').onclick=()=>{
+ const p=profile();const b=build(p);LAST={p,b};renderOut();
+ $('#out').scrollIntoView({behavior:'smooth'});
+};
+function totals(t,disc){const sum=t.items.reduce((a,x)=>a+x.it.p*x.qty,0);return {sum,net:sum*(1-disc/100)}}
+function renderOut(){
+ const {p,b}=LAST;let h="";
+ const tags=[({o:"دهنية",c:"مختلطة",d:"جافة",n:"عادية"})[p.type]+(p.sens?" + حساسة":"")].concat(p.C.map(c=>CON[c]));
+ h+=`<div class="card"><h3>ملخص التقييم</h3>${tags.map(t=>`<span class="pill">${t}</span>`).join("")}${p.notes.map(n=>`<div class="note">• ${n}</div>`).join("")}</div>`;
+ if(b.miss.length)h+=`<div class="warnbox">مفيش حاليًا في مخزون الـ Expire صنف مناسب لـ: ${b.miss.join("، ")}. ممكن تكمل من باقي مخزون الفرع.</div>`;
+ b.tiers.forEach((t,ti)=>{
+  if(!t.items.length){h+=`<div class="card ${t.cls}"><h3>${t.name}</h3><div class="note">مفيش أصناف كفاية.</div></div>`;return}
+  const tt=totals(t,0);
+  h+=`<div class="card ${t.cls}" id="${t.k}"><h3>${t.name}</h3>`;
+  t.items.forEach((x,i)=>{const it=x.it,d=daysTo(it.e);
+   const why=p.C.filter(c=>it.k.includes(c)).map(c=>CON[c]);
+   h+=`<div class="item"><div style="flex:1"><div class="nm">${esc(it.n)}</div>
+   <div class="meta"><span class="pill">${ROLE[it.r]}</span>${why.map(w=>`<span class="pill">${w}</span>`).join("")}<span class="pill ${d<=45?'r':'o'}">ينتهي ${fmtD(it.e)} (${d} يوم)</span><span class="pill">متاح ${it.total}</span></div></div>
+   <div style="text-align:left"><div class="pr">${money(it.p)}</div><input type="number" class="q" min="1" max="${it.total}" value="${x.qty}" data-t="${ti}" data-i="${i}"></div></div>`;});
+  const r=routine(t.items);
+  h+=`<div class="tot"><span>الإجمالي</span><span id="sum${ti}">${money(tt.sum)} ر.س</span></div>
+  <div class="g2" style="margin-top:6px"><div><label style="margin:0">خصم %</label><input type="number" class="disc" data-t="${ti}" value="0" min="0" max="100"></div><div><label style="margin:0">بعد الخصم</label><div class="pr" id="net${ti}" style="padding:10px 0">${money(tt.sum)} ر.س</div></div></div>
+  <div style="margin-top:8px;font-size:13px"><b>🌞 الصبح:</b> ${r.am.length?r.am.map(esc).join(" ← "):"-"}<br><b>🌙 المساء:</b> ${r.pm.length?r.pm.map(esc).join(" ← "):"-"}${r.wk.length?`<br><b>📅 مرة أو اتنين في الأسبوع:</b> ${r.wk.map(esc).join("، ")}`:""}</div>
+  <button class="btn" data-sell="${ti}">✅ تأكيد الصرف (خصم من المخزون)</button>
+  <button class="btn sec" data-copy="${ti}">📋 نسخ الروشتة</button>
+  <button class="btn sec noprint" onclick="window.print()">🖨️ طباعة</button></div>`;
+ });
+ h+=`<div class="warnbox">${warnings(p,b.tiers.flatMap(t=>t.items)).map(w=>"• "+w).join("<br>")}</div>`;
+ $('#out').innerHTML=h;
+ document.querySelectorAll('.q,.disc').forEach(i=>i.oninput=recalc);
+ document.querySelectorAll('[data-sell]').forEach(bn=>bn.onclick=()=>sell(+bn.dataset.sell));
+ document.querySelectorAll('[data-copy]').forEach(bn=>bn.onclick=()=>copyRx(+bn.dataset.copy));
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function recalc(){
+ LAST.b.tiers.forEach((t,ti)=>{
+  document.querySelectorAll(`.q[data-t="${ti}"]`).forEach(inp=>{const x=t.items[+inp.dataset.i];let v=Math.max(1,Math.min(x.it.total,parseInt(inp.value)||1));x.qty=v});
+  const d=parseFloat((document.querySelector(`.disc[data-t="${ti}"]`)||{}).value)||0;const tt=totals(t,d);
+  const a=$('#sum'+ti),n=$('#net'+ti);if(a){a.textContent=money(totals(t,0).sum)+" ر.س";n.textContent=money(tt.net)+" ر.س"}
+ });
+}
+function discOf(ti){return parseFloat((document.querySelector(`.disc[data-t="${ti}"]`)||{}).value)||0}
+function copyRx(ti){
+ const t=LAST.b.tiers[ti];const d=discOf(ti);const tt=totals(t,d);
+ let s=`صيدلية 41 - ${t.name}\n`+($('#cust').value?`العميل: ${$('#cust').value}\n`:"")+"\n";
+ t.items.forEach(x=>{s+=`• ${x.it.n} × ${x.qty} = ${money(x.it.p*x.qty)} ر.س\n`});
+ const r=routine(t.items);s+=`\nالصبح: ${r.am.join(" ← ")}\nالمساء: ${r.pm.join(" ← ")}\n`+(r.wk.length?`أسبوعيًا: ${r.wk.join("، ")}\n`:"");
+ s+=`\nالإجمالي: ${money(tt.sum)} ر.س`+(d?` | بعد الخصم ${d}%: ${money(tt.net)} ر.س`:"")+"\n(اقتراح منتجات وليس تشخيصًا طبيًا)";
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(s).then(()=>alert("اتنسخت"),()=>fb(s));else fb(s);
+ function fb(s){const ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');alert("اتنسخت")}catch(e){prompt("انسخ النص",s)}ta.remove()}
+}
+function sell(ti){
+ const t=LAST.b.tiers[ti];const d=discOf(ti);const tt=totals(t,d);
+ const lines=t.items.map(x=>`${x.it.n} × ${x.qty}`).join("\n");
+ if(!confirm("تأكيد صرف "+t.name+"؟\n\n"+lines+"\n\nالصافي: "+money(tt.net)+" ر.س"))return;
+ const rec={t:new Date().toISOString(),cust:$('#cust').value||"",tier:t.name,disc:d,total:tt.net,items:[]};
+ for(const x of t.items){let need=x.qty;const bs=S.stock.filter(s=>s.c===x.it.c&&s.q>0).sort((a,b)=>a.e<b.e?-1:1);
+  for(const b of bs){if(need<=0)break;const take=Math.min(need,b.q);b.q-=take;need-=take;rec.items.push({id:b.id,c:b.c,n:b.n,e:b.e,p:b.p,q:take})}}
+ S.sales.push(rec);save();$('#nStock').textContent=S.stock.filter(x=>x.q>0).length;
+ alert("اتسجل الصرف واتخصمت الكميات");LAST=null;$('#out').innerHTML="";window.scrollTo(0,0);
+}
+
+/* stock view */
+let roleF="all";
+function renderStock(){
+ const rf=$('#roleF');rf.innerHTML=["all",...Object.keys(ROLE)].map(r=>`<label class="${roleF===r?'on':''}" data-r="${r}">${r==='all'?'الكل':ROLE[r]}</label>`).join("");
+ rf.querySelectorAll('label').forEach(l=>l.onclick=()=>{roleF=l.dataset.r;renderStock()});
+ const q=$('#q').value.trim();
+ let rows=S.stock.filter(x=>(roleF==='all'||x.r===roleF)&&(!q||x.n.includes(q)||x.c.includes(q))).sort((a,b)=>a.e<b.e?-1:a.n<b.n?-1:1);
+ const val=S.stock.reduce((a,x)=>a+x.p*x.q,0),u=S.stock.reduce((a,x)=>a+x.q,0);
+ $('#stockSum').textContent=`${u} وحدة متبقية بقيمة ${money(val)} ر.س (أصناف العناية بالبشرة من ملف الـ Expire فقط)`;
+ $('#stbl').innerHTML=`<tr><th>الصنف</th><th>السعر</th><th>الانتهاء</th><th>الكمية</th></tr>`+rows.map(x=>{const d=daysTo(x.e);return `<tr><td>${esc(x.n)}<br><span class="pill">${ROLE[x.r]}</span></td><td>${money(x.p)}</td><td>${fmtD(x.e)}<br><span class="note">${d} يوم</span></td><td><input type="number" class="q" min="0" value="${x.q}" data-id="${x.id}"></td></tr>`}).join("");
+ $('#stbl').querySelectorAll('input').forEach(i=>i.onchange=()=>{const s=S.stock.find(x=>x.id==i.dataset.id);s.q=Math.max(0,parseInt(i.value)||0);save();renderStock();$('#nStock').textContent=S.stock.filter(x=>x.q>0).length});
+}
+$('#q').oninput=renderStock;
+
+/* sales view */
+function renderSales(){
+ const units=S.sales.reduce((a,s)=>a+s.items.reduce((b,i)=>b+i.q,0),0),rev=S.sales.reduce((a,s)=>a+s.total,0),inc=parseFloat($('#incent').value)||0;
+ $('#salesSum').innerHTML=`<div class="sc"><b>${S.sales.length}</b><small>عملية صرف</small></div><div class="sc"><b>${units}</b><small>وحدة اتباعت</small></div><div class="sc"><b>${money(rev)}</b><small>المبيعات ر.س</small></div><div class="sc"><b>${money(rev*inc/100)}</b><small>الحافز ${inc}%</small></div>`;
+ const m={};S.stock.forEach(x=>{if(x.q>0){const k=x.e.slice(0,7);m[k]=m[k]||{u:0,v:0};m[k].u+=x.q;m[k].v+=x.q*x.p}});
+ $('#riskBox').innerHTML=`<label>المتبقي معرض للـ expire حسب الشهر</label><table>`+Object.keys(m).sort().map(k=>{const [y,mo]=k.split("-");return `<tr><td>${MON[+mo-1]} ${y}</td><td>${m[k].u} وحدة</td><td>${money(m[k].v)} ر.س</td></tr>`}).join("")+`</table>`;
+ $('#stblSales').innerHTML=`<tr><th>الوقت</th><th>العميل</th><th>الأصناف</th><th>الصافي</th></tr>`+S.sales.slice().reverse().map(s=>`<tr><td>${new Date(s.t).toLocaleString('ar-EG')}</td><td>${esc(s.cust)}</td><td>${s.items.map(i=>esc(i.n)+" ×"+i.q).join("<br>")}</td><td>${money(s.total)}</td></tr>`).join("");
+}
+$('#incent').oninput=renderSales;
+$('#undo').onclick=()=>{const s=S.sales[S.sales.length-1];if(!s)return alert("مفيش عمليات");if(!confirm("تراجع عن آخر صرف وإرجاع الكميات؟"))return;
+ s.items.forEach(i=>{const b=S.stock.find(x=>x.id===i.id);if(b)b.q+=i.q});S.sales.pop();save();renderSales();$('#nStock').textContent=S.stock.filter(x=>x.q>0).length};
+$('#csv').onclick=()=>{let c="\ufeffالوقت,العميل,الكورس,الخصم%,الصافي,الصنف,الكود,الكمية,السعر,الانتهاء\n";
+ S.sales.forEach(s=>s.items.forEach(i=>{c+=[s.t,s.cust,s.tier,s.disc,money(s.total),'"'+i.n.replace(/"/g,'""')+'"',"'"+i.c,i.q,money(i.p),i.e].join(",")+"\n"}));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/csv'}));a.download='p41_sales.csv';document.body.appendChild(a);a.click();a.remove()};
+$('#reset').onclick=()=>{if(!confirm("هترجع كل الكميات لأصلها وتمسح سجل المبيعات. متأكد؟"))return;S={stock:BASE.map((x,i)=>({id:i,...x})),sales:[]};save();renderSales();$('#nStock').textContent=S.stock.length};
+$('#nStock').textContent=S.stock.filter(x=>x.q>0).length;
+window.__T={S:()=>S,profile,build,analyze,eligible,score,daysTo};
+</script>
+</body>
+</html>
