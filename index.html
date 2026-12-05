@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#00695c">
-<title>فحص البشرة - صيدلية 41 (منتجات الـ Expire)</title>
+<title>فحص البشرة - صيدلية 41 </title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:Tahoma,'Segoe UI',Arial,sans-serif;background:#eef3f2;color:#263238;padding:10px 10px 50px;font-size:15px}
@@ -62,7 +62,7 @@ th{background:#f1f8f7;position:sticky;top:0}
 <body>
 <div class="box">
 <h1>🩺 فحص البشرة - صيدلية 41</h1>
-<div class="sub">كورس عناية من أصناف الـ Expire الموجودة في الفرع بالكميات. شغال بدون نت، والبيانات بتفضل على الموبايل بس.</div>
+<div class="sub">تقييم البشرة واقتراح كورس عناية من منتجات الفرع المتاحة.</div>
 <div class="tabs">
 <button class="tab on" data-v="assess">التقييم</button>
 <button class="tab" data-v="stock">المخزون (<span id="nStock">0</span>)</button>
@@ -101,10 +101,10 @@ th{background:#f1f8f7;position:sticky;top:0}
 <div id="photoRes" class="hide">
 <div id="lightMsg" class="note" style="margin-top:6px"></div>
 <div class="bars" id="bars"></div>
-<div class="note">القراءة تقريبية من لون وسطوع الصورة (مش تشخيص طبي) وبتتأثر بلون الجلد والإضاءة. اعتمد أكتر على إجابات العميل وراجعها بنفسك.</div>
+<div class="note">تحليل بصري من الصورة داخل الموبايل (مش ذكاء اصطناعي طبي ولا تشخيص) وبتتأثر بلون الجلد والإضاءة. اعتمد أكتر على إجابات العميل وراجعها بنفسك.</div>
 </div>
 
-<button class="btn" id="go">اعمل الكورس من أصناف الـ Expire</button>
+<button class="btn" id="go">اعرض الكورسات المناسبة</button>
 <div id="out"></div>
 </div>
 
@@ -168,43 +168,68 @@ async function onFile(ev){
 $('#fCam').onchange=onFile;$('#fGal').onchange=onFile;
 const ZONES={forehead:[.25,.02,.5,.2],nose:[.4,.34,.2,.26],cheekL:[.06,.42,.28,.28],cheekR:[.66,.42,.28,.28],chin:[.35,.8,.3,.14]};
 function analyze(c,W,H,box){
- const id=c.getImageData(0,0,W,H).data;const out={zones:{}};let totSkin=0,totPx=0,sumY=0;
- for(const k in ZONES){const [fx,fy,fw,fh]=ZONES[k];
-  const x0=Math.round(box.x+fx*box.w),y0=Math.round(box.y+fy*box.h),w=Math.max(4,Math.round(fw*box.w)),h=Math.max(4,Math.round(fh*box.h));
-  const ys=[],rg=[],rs=[];let n=0,grad=0,gn=0,prev=null;
-  for(let y=y0;y<y0+h&&y<H;y++){prev=null;for(let x=x0;x<x0+w&&x<W;x++){n++;
-   const p=(y*W+x)*4,R=id[p],G=id[p+1],B=id[p+2];
-   const Y=.299*R+.587*G+.114*B,Cb=128-.169*R-.331*G+.5*B,Cr=128+.5*R-.419*G-.081*B;
-   const skin=Cb>77&&Cb<127&&Cr>133&&Cr<173&&Y>40;
-   if(skin){ys.push(Y);rs.push(R);rg.push(G);if(prev!==null){grad+=Math.abs(Y-prev);gn++}prev=Y}else prev=null;}}
-  totSkin+=ys.length;totPx+=n;
-  const m=ys.length?ys.reduce((a,b)=>a+b,0)/ys.length:0;sumY+=m*ys.length;
-  let sd=0,shine=0;ys.forEach(v=>{sd+=(v-m)*(v-m);if(v>m+28&&v>165)shine++});
-  sd=ys.length?Math.sqrt(sd/ys.length):0;
-  const sr=rs.reduce((a,b)=>a+b,0),sg=rg.reduce((a,b)=>a+b,0);
-  out.zones[k]={n:ys.length,tot:n,Y:m,sd,shine:ys.length?shine/ys.length:0,red:ys.length?(sr-sg)/(sr+sg+1):0,grad:gn?grad/gn:0};}
+ const FW=256;
+ const bx=Math.max(0,box.x),by=Math.max(0,box.y),bw=Math.min(W-bx,box.w),bh=Math.min(H-by,box.h);
+ const FH=Math.max(64,Math.round(FW*bh/bw));
+ const fc=document.createElement('canvas');fc.width=FW;fc.height=FH;
+ const fx=fc.getContext('2d',{willReadFrequently:true});fx.drawImage(c.canvas,bx,by,bw,bh,0,0,FW,FH);
+ const d=fx.getImageData(0,0,FW,FH).data;const N=FW*FH;
+ const Y=new Float32Array(N),A=new Float32Array(N),SK=new Uint8Array(N),SAT=new Float32Array(N);
+ const lin=v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)};
+ for(let i=0;i<N;i++){const R=d[i*4],G=d[i*4+1],B=d[i*4+2];
+  const y=.299*R+.587*G+.114*B,cb=128-.169*R-.331*G+.5*B,cr=128+.5*R-.419*G-.081*B;
+  Y[i]=y;SAT[i]=Math.max(R,G,B)-Math.min(R,G,B);
+  SK[i]=(cb>77&&cb<127&&cr>133&&cr<173&&y>40&&y<250)?1:0;
+  const r=lin(R),g=lin(G),b=lin(B);const X=(.4124*r+.3576*g+.1805*b)/.95047,Yl=.2126*r+.7152*g+.0722*b,Z=(.0193*r+.1192*g+.9505*b)/1.08883;
+  const f=t=>t>.008856?Math.cbrt(t):7.787*t+16/116;A[i]=500*(f(X)-f(Yl));}
+ // integral images for local means (radius 7)
+ const IW=FW+1;const iY=new Float64Array(IW*(FH+1)),iA=new Float64Array(IW*(FH+1));
+ for(let y=0;y<FH;y++){let ry=0,ra=0;for(let x=0;x<FW;x++){ry+=Y[y*FW+x];ra+=A[y*FW+x];iY[(y+1)*IW+x+1]=iY[y*IW+x+1]+ry;iA[(y+1)*IW+x+1]=iA[y*IW+x+1]+ra}}
+ const R_=7;const loc=(I,x,y)=>{const x0=Math.max(0,x-R_),x1=Math.min(FW,x+R_+1),y0=Math.max(0,y-R_),y1=Math.min(FH,y+R_+1);return (I[y1*IW+x1]-I[y0*IW+x1]-I[y1*IW+x0]+I[y0*IW+x0])/((x1-x0)*(y1-y0))};
+ const out={zones:{}};
+ const M={};let totSkin=0,totPx=0,sumY=0,medA=[];
+ for(const k in ZONES){const [zx,zy,zw,zh]=ZONES[k];
+  const x0=Math.round(zx*FW),y0=Math.round(zy*FH),x1=Math.min(FW-2,x0+Math.round(zw*FW)),y1=Math.min(FH-3,y0+Math.round(zh*FH));
+  let n=0,tot=0,sY=0,sA=0,shine=0,dark=0,redb=0,lap=0,dy=0,dx=0,gn=0;
+  for(let y=Math.max(1,y0);y<y1;y++)for(let x=Math.max(1,x0);x<x1;x++){tot++;const i=y*FW+x;if(!SK[i])continue;n++;
+   sY+=Y[i];sA+=A[i];const lm=loc(iY,x,y),la=loc(iA,x,y);
+   if(Y[i]>lm+16&&Y[i]>165&&SAT[i]<95)shine++;
+   if(Y[i]<lm-Math.max(11,.1*lm))dark++;
+   if(A[i]>la+5)redb++;
+   if(SK[i-1]&&SK[i+1]&&SK[i+FW]&&SK[i-FW]){lap+=Math.abs(4*Y[i]-Y[i-1]-Y[i+1]-Y[i-FW]-Y[i+FW]);dx+=Math.abs(Y[i+1]-Y[i-1]);dy+=Math.abs(Y[i+FW]-Y[i-FW]);gn++}}
+  totSkin+=n;totPx+=tot;sumY+=sY;
+  M[k]={n,tot,Y:n?sY/n:0,a:n?sA/n:0,shine:n?shine/n:0,dark:n?dark/n:0,redb:n?redb/n:0,lap:gn?lap/gn:0,wr:gn?dy/(dx+1):0};
+  out.zones[k]=M[k];}
  out.skinRatio=totPx?totSkin/totPx:0;out.meanY=totSkin?sumY/totSkin:0;
- const z=out.zones;const ok=Object.values(z).filter(a=>a.n>20);
+ const ok=Object.values(M).filter(a=>a.n>150);
  if(out.skinRatio<.25||ok.length<3){out.fail=true;return out}
- const T=[z.forehead,z.nose].filter(a=>a.n>20),Ch=[z.cheekL,z.cheekR].filter(a=>a.n>20);
  const avg=(arr,k)=>arr.length?arr.reduce((a,b)=>a+b[k],0)/arr.length:0;
- const all=ok;
- out.oil=clamp(avg(T,'shine')*450+Math.max(0,avg(T,'Y')-avg(Ch.length?Ch:T,'Y'))*1.3);
- out.red=clamp(30+(avg(Ch.length?Ch:ok,"red")-avg([z.forehead,z.chin].filter(a=>a.n>20).length?[z.forehead,z.chin].filter(a=>a.n>20):ok,"red"))*1000);
- out.uneven=clamp((avg(all,'sd')/Math.max(1,out.meanY)-.05)*650);
- out.tex=clamp((avg(all,'grad')-3)*9);
- out.dry=clamp(55-out.oil*.8+out.tex*.35);
- out.tzone=avg(T,'shine')>avg(Ch,'shine')+.03;
+ const T=[M.forehead,M.nose].filter(a=>a.n>150),Ch=[M.cheekL,M.cheekR].filter(a=>a.n>150),Fh=[M.forehead].filter(a=>a.n>150);
+ out.sharp=avg(ok,'lap');
+ out.blurry=out.sharp<2.2;
+ out.oil=clamp(avg(T,'shine')*700+Math.max(0,avg(T,'Y')-avg(Ch.length?Ch:T,'Y'))*1.2);
+ out.red=clamp((avg(Ch.length?Ch:ok,'a')-9)*9+avg(ok,'redb')*60);
+ out.acne=clamp(avg(ok,'redb')*220-10);
+ out.spots=clamp(avg(ok,'dark')*420-6);
+ out.tex=clamp((avg(Ch.length?Ch:ok,'lap')-3)*10);
+ out.wr=clamp((avg(Fh.length?Fh:ok,'wr')-1.05)*120);
+ out.dry=clamp(50-out.oil*.7+out.tex*.4+Math.max(0,out.red-40)*.2);
+ out.tzone=avg(T,'shine')>avg(Ch,'shine')+.02;
+ // confidence
+ let conf=100;if(out.meanY<80||out.meanY>205)conf-=35;if(out.blurry)conf-=30;if(out.skinRatio<.4)conf-=15;if(!('FaceDetector' in window))conf-=10;
+ out.conf=Math.max(5,conf);
  return out;
 }
 function drawZones(c,r,box){c.lineWidth=2;c.strokeStyle='#ffeb3b';c.strokeRect(box.x,box.y,box.w,box.h);c.strokeStyle='#00e5ff';c.font='12px sans-serif';c.fillStyle='#00e5ff';
  for(const k in ZONES){const [fx,fy,fw,fh]=ZONES[k];c.strokeRect(box.x+fx*box.w,box.y+fy*box.h,fw*box.w,fh*box.h)}}
 function showPhoto(r){
  $('#photoRes').classList.remove('hide');
- if(r.fail){$('#lightMsg').textContent="⚠️ مقدرتش أتعرف على بشرة كفاية في الصورة. جرب صورة أوضح للوجه في إضاءة أحسن. تقدر تكمل بإجابات العميل بس.";$('#bars').innerHTML="";return}
- let m="";if(r.meanY<80)m="⚠️ الإضاءة ضعيفة، النتيجة أقل دقة. ";else if(r.meanY>205)m="⚠️ الإضاءة قوية جدًا، النتيجة أقل دقة. ";else m="✅ الإضاءة كويسة. ";
+ if(r.fail){$('#lightMsg').textContent="⚠️ مقدرتش أتعرف على بشرة كفاية في الصورة. جرب صورة أوضح للوجه في إضاءة أحسن. تقدر تكمل بإجابات العميل.";$('#bars').innerHTML="";return}
+ let m=r.meanY<80?"⚠️ الإضاءة ضعيفة. ":r.meanY>205?"⚠️ الإضاءة قوية جدًا. ":"✅ الإضاءة كويسة. ";
+ if(r.blurry)m+="⚠️ الصورة مش واضحة (حركة/فوكس). ";
+ m+="درجة الثقة في القراءة: "+r.conf+"%";
  $('#lightMsg').textContent=m;
- const rows=[["لمعان/دهون",r.oil],["جفاف تقريبي",r.dry],["احمرار",r.red],["عدم تجانس اللون",r.uneven],["خشونة/مسام",r.tex]];
+ const rows=[["لمعان/دهون",r.oil],["جفاف تقريبي",r.dry],["احمرار",r.red],["بثور حمراء",r.acne],["بقع/تصبغات",r.spots],["خشونة/مسام",r.tex],["خطوط/تجاعيد",r.wr]];
  $('#bars').innerHTML=rows.map(a=>`<div class="r"><span class="l">${a[0]}</span><div class="bar"><i style="width:${Math.round(a[1])}%"></i></div><span class="v">${Math.round(a[1])}</span></div>`).join("");
 }
 
@@ -221,8 +246,11 @@ function profile(){
  } else if(type==='s'){type='n'}
  const C=new Set(q);
  if(ph){ if(ph.red>=65&&!C.has('redness')){C.add('redness');notes.push("الصورة بتوضح احمرار")}
-  if(ph.uneven>=65&&!C.has('spots')){C.add('spots');notes.push("الصورة بتوضح عدم تجانس لون")}
+  if(ph.spots>=999&&!C.has('spots')){C.add('spots');notes.push("الصورة بتوضح عدم تجانس لون")}
   if(ph.tex>=65&&!C.has('pores')){C.add('pores');notes.push("الصورة بتوضح خشونة/مسام")}
+  if(ph.acne>=60&&!C.has('acne')){C.add('acne');notes.push("الصورة بتوضح بثور/احمرار موضعي")}
+  if(ph.wr>=80&&!C.has('aging')){C.add('aging');notes.push("الصورة بتوضح خطوط")}
+  if(ph.spots>=60&&!C.has('spots')){C.add('spots');notes.push("الصورة بتوضح بقع/تصبغات")}
   if(ph.dry>=70&&!C.has('dry')){C.add('dry');notes.push("الصورة بتوضح جفاف")} }
  return {type,sens,C:[...C],preg:fl.includes('preg'),eczema:fl.includes('eczema'),roacc:fl.includes('roacc'),child:age==='child',teen:age==='teen',notes};
 }
@@ -258,29 +286,51 @@ function pick(p,pool,roles,used,mode,minConcern){
  const adj=it=>{const s=score(p,it);return mode==='best'?s:mode==='smart'?s-it.p/60:s-it.p/18};
  c.sort((a,b)=>adj(b)-adj(a));return c[0];
 }
+const BAND={t1:[250,1e9],t2:[100,250],t3:[0,100]};
 function build(p){
- const pool=groups();const tiers=[];const miss=new Set();
+ const pool=groups();const miss=new Set();
  const defs=[
-  {k:'t1',name:"الكورس المثالي",cls:'tier1',mode:'best',slots:[['cleanser'],['toner'],['serum','spot','acne','treat'],['moist'],['sun'],['mask'],['eye'],['lip']],need:{toner:0,mask:'pm',eye:'c',lip:'d'}},
-  {k:'t2',name:"الكورس الذكي",cls:'tier2',mode:'smart',slots:[['cleanser'],['serum','spot','acne','treat'],['moist'],['sun']],need:{}},
-  {k:'t3',name:"الكورس الاقتصادي",cls:'tier3',mode:'eco',slots:[['cleanser'],['moist'],['sun']],need:{}}
+  {k:'t1',name:"الكورس المثالي",sub:"أكثر من 250 ر.س",cls:'tier1',slots:[['cleanser'],['toner'],['serum','spot','acne','treat'],['moist'],['sun'],['mask'],['eye'],['lip'],['exfol']]},
+  {k:'t2',name:"الكورس المتوسط",sub:"من 100 إلى 250 ر.س",cls:'tier2',slots:[['cleanser'],['toner'],['serum','spot','acne','treat'],['moist'],['sun'],['mask'],['lip']]},
+  {k:'t3',name:"الكورس الاقتصادي",sub:"أقل من 100 ر.س",cls:'tier3',slots:[['cleanser'],['serum','spot','acne','treat'],['moist'],['sun']]}
  ];
- defs.forEach(d=>{
-  const used=new Set(),items=[];
-  d.slots.forEach(sl=>{
-   const key=sl[0];
-   if(key==='toner'&&!(p.C.includes('redness')||p.C.includes('pores')||p.type==='o'))return;
-   if(key==='mask'&&!(p.C.includes('pores')||p.C.includes('dry')||p.C.includes('acne')))return;
-   if(key==='eye'&&!p.C.includes('spots'))return;
-   if(key==='lip'&&!(p.C.includes('dry')||p.type==='d'))return;
-   const isTreat=sl.includes('serum');
-   const it=pick(p,pool,sl,used,d.mode,isTreat&&d.mode!=='best'?true:false)||(isTreat&&d.mode==='best'?pick(p,pool,sl,used,d.mode,false):null);
-   if(!it){ if(['cleanser','moist','sun'].includes(key)||isTreat&&p.C.length)miss.add(key==='serum'?"علاج للمشكلة":ROLE[key]);return}
-   // avoid mixing active with exfol / two actives
-   if(it.f.includes('active')&&items.some(x=>x.it.f.includes('active')&&x.it.f.includes('pm'))&&it.f.includes('pm'))return;
-   used.add(it.c);items.push({it,qty:1});
+ const REQ=['cleanser','moist','sun'];
+ const tiers=defs.map(d=>{
+  // candidate options per slot
+  const opts=[];
+  d.slots.forEach(sl=>{const key=sl[0];
+   if(key==='toner'&&!(p.C.includes('redness')||p.C.includes('pores')||p.type==='o')&&d.k!=='t1')return;
+   if(key==='mask'&&!(p.C.includes('pores')||p.C.includes('dry')||p.C.includes('acne'))&&d.k!=='t1')return;
+   if(key==='eye'&&!p.C.includes('spots')&&!p.C.includes('aging')&&d.k!=='t1')return;
+   if(key==='lip'&&!(p.C.includes('dry')||p.type==='d')&&d.k!=='t1')return;
+   if(key==='exfol'&&(p.C.includes('redness')&&p.sens))return;
+   let c=pool.filter(it=>sl.includes(it.r)&&eligible(p,it));
+   if(!c.length){if(REQ.includes(key)||key==='serum'&&p.C.length)miss.add(key==='serum'?"علاج للمشكلة":ROLE[key]);return}
+   c=c.map(it=>({it,s:score(p,it)}));
+   const bySc=c.slice().sort((a,b)=>b.s-a.s).slice(0,5),byP=c.slice().sort((a,b)=>a.it.p-b.it.p).slice(0,3),byPh=c.slice().sort((a,b)=>b.it.p-a.it.p).slice(0,3);
+   const seen=new Set();const cand=[];[...bySc,...byP,...byPh].forEach(o=>{if(!seen.has(o.it.c)){seen.add(o.it.c);cand.push(o)}});
+   opts.push({key,sl,cand,req:REQ.includes(key)||(key==='serum'&&p.C.length>0)});
   });
-  tiers.push({...d,items});
+  // beam search
+  let beam=[{items:[],sum:0,sc:0}];
+  opts.forEach(o=>{const nb=[];
+   beam.forEach(st=>{
+    if(!o.req)nb.push(st);
+    o.cand.forEach(c=>{if(st.items.some(x=>x.it.c===c.it.c))return;
+     if(c.it.f.includes('active')&&c.it.f.includes('pm')&&st.items.some(x=>x.it.f.includes('active')&&x.it.f.includes('pm')))return;
+     const bonus=(o.req?0:1.5);nb.push({items:[...st.items,{it:c.it,qty:1}],sum:st.sum+c.it.p,sc:st.sc+c.s+bonus})})});
+   const best={};nb.forEach(s=>{const kk=Math.round(s.sum/4)+"_"+s.items.length;if(!best[kk]||best[kk].sc<s.sc)best[kk]=s});
+   beam=Object.values(best).sort((a,b)=>b.sc-a.sc).slice(0,600)});
+  const [lo,hi]=BAND[d.k];
+  const inb=beam.filter(s=>s.items.length&&s.sum>=lo&&(d.k==='t1'?s.sum>lo:s.sum<hi));
+  let pickS,note="";
+  if(inb.length){pickS=inb.sort((a,b)=>(b.sc-(d.k==='t1'?b.sum/400:0))-(a.sc-(d.k==='t1'?a.sum/400:0)))[0]}
+  else{const t=d.k==='t1'?beam.slice().sort((a,b)=>b.sum-a.sum)[0]:d.k==='t3'?beam.filter(s=>s.items.length).sort((a,b)=>a.sum-b.sum)[0]:beam.filter(s=>s.items.length).sort((a,b)=>Math.abs(b.sum-175)-Math.abs(a.sum-175)).reverse()[0];
+   pickS=t;note="مفيش تركيبة من المتاح بتدخل في الفئة السعرية بالظبط، ده أقرب كورس."}
+  const items=pickS?pickS.items:[];
+  const order=['cleanser','toner','serum','spot','acne','treat','exfol','moist','sun','mask','eye','lip'];
+  items.sort((a,b)=>order.indexOf(a.it.r)-order.indexOf(b.it.r));
+  return {...d,items,note,disc:0};
  });
  return {tiers,miss:[...miss]};
 }
@@ -315,21 +365,24 @@ function totals(t,disc){const sum=t.items.reduce((a,x)=>a+x.it.p*x.qty,0);return
 function renderOut(){
  const {p,b}=LAST;let h="";
  const tags=[({o:"دهنية",c:"مختلطة",d:"جافة",n:"عادية"})[p.type]+(p.sens?" + حساسة":"")].concat(p.C.map(c=>CON[c]));
- h+=`<div class="card"><h3>ملخص التقييم</h3>${tags.map(t=>`<span class="pill">${t}</span>`).join("")}${p.notes.map(n=>`<div class="note">• ${n}</div>`).join("")}</div>`;
- if(b.miss.length)h+=`<div class="warnbox">مفيش حاليًا في مخزون الـ Expire صنف مناسب لـ: ${b.miss.join("، ")}. ممكن تكمل من باقي مخزون الفرع.</div>`;
+ h+=`<div class="card"><h3>ملخص التقييم</h3>${tags.map(t=>`<span class="pill">${t}</span>`).join("")}${p.notes.map(n=>`<div class="note">• ${esc(n)}</div>`).join("")}</div>`;
+ if(b.miss.length)h+=`<div class="warnbox">مفيش حاليًا في الفرع صنف مناسب لـ: ${b.miss.join("، ")}.</div>`;
  b.tiers.forEach((t,ti)=>{
-  if(!t.items.length){h+=`<div class="card ${t.cls}"><h3>${t.name}</h3><div class="note">مفيش أصناف كفاية.</div></div>`;return}
-  const tt=totals(t,0);
-  h+=`<div class="card ${t.cls}" id="${t.k}"><h3>${t.name}</h3>`;
+  h+=`<div class="card ${t.cls}" id="${t.k}"><h3>${t.name} <span class="pill">${t.sub}</span></h3>`;
+  if(t.note)h+=`<div class="note">${t.note}</div>`;
+  if(!t.items.length)h+=`<div class="note">مفيش أصناف كفاية.</div>`;
   t.items.forEach((x,i)=>{const it=x.it,d=daysTo(it.e);
    const why=p.C.filter(c=>it.k.includes(c)).map(c=>CON[c]);
    h+=`<div class="item"><div style="flex:1"><div class="nm">${esc(it.n)}</div>
-   <div class="meta"><span class="pill">${ROLE[it.r]}</span>${why.map(w=>`<span class="pill">${w}</span>`).join("")}<span class="pill ${d<=45?'r':'o'}">ينتهي ${fmtD(it.e)} (${d} يوم)</span><span class="pill">متاح ${it.total}</span></div></div>
-   <div style="text-align:left"><div class="pr">${money(it.p)}</div><input type="number" class="q" min="1" max="${it.total}" value="${x.qty}" data-t="${ti}" data-i="${i}"></div></div>`;});
-  const r=routine(t.items);
-  h+=`<div class="tot"><span>الإجمالي</span><span id="sum${ti}">${money(tt.sum)} ر.س</span></div>
-  <div class="g2" style="margin-top:6px"><div><label style="margin:0">خصم %</label><input type="number" class="disc" data-t="${ti}" value="0" min="0" max="100"></div><div><label style="margin:0">بعد الخصم</label><div class="pr" id="net${ti}" style="padding:10px 0">${money(tt.sum)} ر.س</div></div></div>
-  <div style="margin-top:8px;font-size:13px"><b>🌞 الصبح:</b> ${r.am.length?r.am.map(esc).join(" ← "):"-"}<br><b>🌙 المساء:</b> ${r.pm.length?r.pm.map(esc).join(" ← "):"-"}${r.wk.length?`<br><b>📅 مرة أو اتنين في الأسبوع:</b> ${r.wk.map(esc).join("، ")}`:""}</div>
+   <div class="meta"><span class="pill">${ROLE[it.r]}</span>${why.map(w=>`<span class="pill">${w}</span>`).join("")}<span class="pill ${d<=45?'r':'o'}">ينتهي ${fmtD(it.e)} (${d} يوم)</span><span class="pill">متاح ${it.total}</span></div>
+   <div style="margin-top:6px"><button class="btn small sec" data-rep="${ti}_${i}">🔄 تغيير</button> <button class="btn small red" data-del="${ti}_${i}">🗑 حذف</button></div></div>
+   <div style="text-align:left"><div class="pr">${money(it.p)}</div><input type="number" class="q" min="1" max="${it.total}" value="${x.qty}" data-t="${ti}" data-i="${i}"></div></div>
+   <div id="rp${ti}_${i}" class="hide"></div>`;});
+  h+=`<div style="margin-top:8px"><button class="btn small sec" data-add="${ti}">➕ إضافة صنف</button></div><div id="ad${ti}" class="hide"></div>`;
+  const tt=totals(t,t.disc),r=routine(t.items);
+  h+=`<div class="tot"><span>الإجمالي</span><span id="sum${ti}">${money(totals(t,0).sum)} ر.س</span></div>
+  <div class="g2" style="margin-top:6px"><div><label style="margin:0">خصم %</label><input type="number" class="disc" data-t="${ti}" value="${t.disc}" min="0" max="100"></div><div><label style="margin:0">بعد الخصم</label><div class="pr" id="net${ti}" style="padding:10px 0">${money(tt.net)} ر.س</div></div></div>
+  <div style="margin-top:8px;font-size:13px"><b>🌞 الصبح:</b> ${r.am.length?r.am.map(esc).join(" ← "):"-"}<br><b>🌙 المساء:</b> ${r.pm.length?r.pm.map(esc).join(" ← "):"-"}${r.wk.length?`<br><b>📅 أسبوعيًا:</b> ${r.wk.map(esc).join("، ")}`:""}</div>
   <button class="btn" data-sell="${ti}">✅ تأكيد الصرف (خصم من المخزون)</button>
   <button class="btn sec" data-copy="${ti}">📋 نسخ الروشتة</button>
   <button class="btn sec noprint" onclick="window.print()">🖨️ طباعة</button></div>`;
@@ -339,9 +392,24 @@ function renderOut(){
  document.querySelectorAll('.q,.disc').forEach(i=>i.oninput=recalc);
  document.querySelectorAll('[data-sell]').forEach(bn=>bn.onclick=()=>sell(+bn.dataset.sell));
  document.querySelectorAll('[data-copy]').forEach(bn=>bn.onclick=()=>copyRx(+bn.dataset.copy));
+ document.querySelectorAll('[data-del]').forEach(bn=>bn.onclick=()=>{const [ti,i]=bn.dataset.del.split("_").map(Number);syncQ();LAST.b.tiers[ti].items.splice(i,1);renderOut()});
+ document.querySelectorAll('[data-rep]').forEach(bn=>bn.onclick=()=>{const [ti,i]=bn.dataset.rep.split("_").map(Number);const t=LAST.b.tiers[ti],cur=t.items[i].it;
+  const used=new Set(t.items.map(x=>x.it.c));
+  const list=groups().filter(g=>!used.has(g.c)&&eligible(LAST.p,g)).sort((a,b)=>(a.r===cur.r?0:1)-(b.r===cur.r?0:1)||score(LAST.p,b)-score(LAST.p,a));
+  const box=$('#rp'+ti+'_'+i);box.classList.remove('hide');
+  box.innerHTML=`<select>${'<option value="">اختار البديل...</option>'+list.map(g=>`<option value="${g.c}">${esc(g.n)} - ${money(g.p)} (${ROLE[g.r]})</option>`).join("")}</select>`;
+  box.firstChild.onchange=e=>{const g=list.find(z=>z.c===e.target.value);if(g){syncQ();t.items[i]={it:g,qty:1};renderOut()}}});
+ document.querySelectorAll('[data-add]').forEach(bn=>bn.onclick=()=>{const ti=+bn.dataset.add,t=LAST.b.tiers[ti];
+  const used=new Set(t.items.map(x=>x.it.c));
+  const list=groups().filter(g=>!used.has(g.c)&&eligible(LAST.p,g)).sort((a,b)=>score(LAST.p,b)-score(LAST.p,a));
+  const box=$('#ad'+ti);box.classList.remove('hide');
+  box.innerHTML=`<select>${'<option value="">اختار صنف...</option>'+list.map(g=>`<option value="${g.c}">${esc(g.n)} - ${money(g.p)} (${ROLE[g.r]})</option>`).join("")}</select>`;
+  box.firstChild.onchange=e=>{const g=list.find(z=>z.c===e.target.value);if(g){syncQ();t.items.push({it:g,qty:1});renderOut()}}});
 }
+function syncQ(){document.querySelectorAll('.q').forEach(inp=>{const t=LAST.b.tiers[+inp.dataset.t],x=t&&t.items[+inp.dataset.i];if(x)x.qty=Math.max(1,Math.min(x.it.total,parseInt(inp.value)||1))});
+ document.querySelectorAll('.disc').forEach(inp=>{LAST.b.tiers[+inp.dataset.t].disc=parseFloat(inp.value)||0})}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function recalc(){
+function recalc(){syncQ();
  LAST.b.tiers.forEach((t,ti)=>{
   document.querySelectorAll(`.q[data-t="${ti}"]`).forEach(inp=>{const x=t.items[+inp.dataset.i];let v=Math.max(1,Math.min(x.it.total,parseInt(inp.value)||1));x.qty=v});
   const d=parseFloat((document.querySelector(`.disc[data-t="${ti}"]`)||{}).value)||0;const tt=totals(t,d);
